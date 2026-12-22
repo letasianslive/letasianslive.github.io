@@ -118,8 +118,7 @@ const views = {
   },
   art: () => part(artText[lang][1], para(artText[lang][2]) + para(mail()) + para(link('archive', t[22]))),
   articles: () => articlePage(),
-  resources: () => part(t[31], para(external('https://www.gemi-berlin.de/aktuelle-projekte-1/vielfalt-im-dialog-mit-ebav/meldestelle-aar/', t[32] + ' · AAR')) + para(external('https://www.antidiskriminierungsstelle.de/', t[33]))) +
-    part(t[34], para(external('https://www.korientation.de/', t[35] + ' · korientation')) + para(link('archive', t[22]))),
+  resources: () => resourcesPage(),
   involved: () => part(link('volunteer', navText[lang][2]), para(t[38]) + para(mail(mailLabels.volunteer[lang]))) +
     part(link('donate', navText[lang][3]), para(t[30]) + para(mail(mailLabels.donate[lang]))),
   volunteer: () => part(t[37], para(t[38]) + para(mail())) + part(t[13], para(t[14]) + para(link('events', t[9]))),
