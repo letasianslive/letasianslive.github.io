@@ -76,9 +76,9 @@ main{padding:0 var(--edge) 4em}
 .live:lang(zh) dt{font-style:normal;font-weight:600}
 .live dd{margin:.25em 0 1.3em}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,11em),1fr));gap:1.4em 1em;margin-top:1.4em;align-items:end}
-.gallery button{text-align:left;font-family:var(--sans);font-size:.85em;line-height:1.25}
+.gallery a{text-decoration:none;text-align:left;font-family:var(--sans);font-size:.85em;line-height:1.25}
 .gallery img{display:block;width:100%;margin-bottom:.5em}
-.gallery button:hover span{text-decoration:underline}
+.gallery a:hover span{text-decoration:underline}
 #viewer{border:0;padding:1em;width:min(96vw,920px);max-height:96dvh;background:var(--paper);color:var(--ink)}
 #viewer::backdrop{background:#111d}
 #viewer img{display:block;max-width:100%;max-height:78dvh;margin:.6em auto}
@@ -190,7 +190,7 @@ footer p:nth-child(2){margin-right:auto}
 .filters input{flex:1}
 .filters ::placeholder{color:inherit;opacity:.72}
 #names{display:flex;flex-wrap:wrap;gap:1px;margin:0 calc(var(--edge)*-1);background:var(--joint);border-block:1px solid var(--joint)}
-#names:empty{display:none}
+#names:not(:has(>:not([hidden]))){display:none}
 #names li{flex:1 1 auto;max-width:100%;background:var(--paper);color:var(--ink)}
 #names .nameless{flex:4 1 15em}
 .name,.unlisted{width:100%;height:100%;min-height:clamp(88px,9.2vw,190px);padding:.7em var(--edge) .85em;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;font-size:clamp(19px,1.85vw,34px);line-height:1.2}

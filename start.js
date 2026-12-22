@@ -1,2 +1,0 @@
-addEventListener('hashchange', render)
-render()

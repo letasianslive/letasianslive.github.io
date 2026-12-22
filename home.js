@@ -7,7 +7,7 @@ function home() {
     <div class="menu"><button type="button" aria-expanded="false" aria-controls="menu">${ui[lang].menu}</button>${languageLinks()}
       <nav id="menu" aria-label="${ui[lang].nav}">${navLinks()}</nav></div>
     <h1>${wordmark()}</h1>
-    <img class="crowd" src="assets/crowd.webp" width="2880" height="1009" alt="${crowdAlt[lang]}">
+    <img class="crowd" src="/assets/crowd.webp" width="2880" height="1009" alt="${crowdAlt[lang]}">
     <p class="motto">${motto[lang].map(m => `<span>${m}</span>`).join(' ')}</p>
     <div class="who"><p class="against">${slogan(lang)}</p><p>${intro()}</p></div>
     <section class="march"><h2>${march}</h2>${link('demonstrations', marchDate(), 'hand')}
@@ -23,8 +23,4 @@ function home() {
       ${articles.length ? `<section class="reads"><h2>${link('articles', navLabels()[3])}</h2>${articleList(false)}</section>` : ''}
     </div>
   </div></main>${colophon()}`
-}
-function startHome() {
-  const button = document.querySelector('.menu button')
-  button.onclick = () => button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true')
 }

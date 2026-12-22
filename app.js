@@ -1,11 +1,12 @@
-// Routes, shared pieces and the inner pages. The home page is in home.js.
+// Templates: shared pieces and the inner pages. tools/build-site.mjs turns them into one HTML file
+// per page and language. Visitors do not load this file; what runs in the browser is site.js and memorial.js.
 const languages = ['en', 'de', 'zh']
 const mainPages = ['about', 'events', 'memorial', 'articles', 'resources', 'involved']
 const eventPages = ['archive', 'rallies', 'demonstrations', 'roundtables', 'art']
 const helpPages = ['volunteer', 'donate']
 const instagram = 'https://www.instagram.com/pilipata.berlin/'
 
-let lang = 'en', page = 'home', t = words.en, session, article, articleLang
+let lang = 'en', page = 'home', t = words.en, session, article
 
 // Words that V23 did not need.
 const ui = {
@@ -27,17 +28,19 @@ const petitionText = {
   de: ['Petition', 'Wir arbeiten an einer Petition in Berlin. Unterschreiben könnt ihr sie noch nicht. Wenn ihr Ideen habt oder uns bei rechtlichen Fragen unterstützen könnt, schreibt PILIPATA auf Instagram.'],
   zh: ['请愿', '我们正在起草柏林请愿书，尚未开放签名。如果你有建议，或愿意提供法律方面的协助，欢迎在 Instagram 私信 PILIPATA。']
 }
+// The English front page is the address people know: the bare domain.
+const path = (l, id = 'home', detail) => id === 'home' ? (l === 'en' ? '/' : `/${l}/`) : `/${l}/${id}/${detail ? detail + '/' : ''}`
 const htmlLang = l => l === 'zh' ? 'zh-Hans' : l
 
 // Chinese titles break between words, never inside one.
-const segmenter = window.Intl?.Segmenter && new Intl.Segmenter('zh', { granularity: 'word' })
-const phrase = (text, l = lang) => l !== 'zh' || !segmenter ? text :
+const segmenter = new Intl.Segmenter('zh', { granularity: 'word' })
+const phrase = (text, l = lang) => l !== 'zh' ? text :
   '<span class="ph">' + [...segmenter.segment(text)].map(s => s.segment).reduce((out, s) => out + (/^[\p{P}的]/u.test(s) || /[「（]$/.test(out) || !out ? '' : '<wbr>') + s, '') + '</span>'
 
 /* Pieces */
 
 const isCurrent = id => page === id || id === 'events' && eventPages.includes(page) || id === 'involved' && helpPages.includes(page)
-const link = (id, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="#${lang}/${id}"${isCurrent(id) ? ' aria-current="page"' : ''}>${label}</a>`
+const link = (id, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${path(lang, id)}"${isCurrent(id) ? ' aria-current="page"' : ''}>${label}</a>`
 // Drawn, because phones turn the arrow character into an emoji.
 const arrow = '<svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 9 1M2.6 1H9V7.4"/></svg>'
 const external = (href, label, cls = 'out') => `<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${href}">${cls ? label.replace(/[^\s;<>]{0,8}$/, end => `<span class="end">${end}${arrow}</span>`) : label}</a>`
@@ -47,12 +50,12 @@ const navLabels = () => { const b = t[0].split('|'), n = navText[lang]; return [
 // Articles stays out of sight until the first one is published.
 const navLinks = () => navLabels().map((label, i) => mainPages[i] === 'articles' && !articles.length ? '' : link(mainPages[i], label)).join(' ')
 const languageLinks = () => `<div class="langs" role="group" aria-label="${ui[lang].langs}">` + languages.map((l, i) =>
-  `<a lang="${htmlLang(l)}" href="#${l}/${page}${session ? '/' + session.date : article ? '/' + article.slug : ''}"${l === lang ? ' aria-current="true"' : ''}>${['EN', 'DE', '中文'][i]}</a>`).join('') + '</div>'
+  `<a lang="${htmlLang(l)}" href="${path(l, page, session?.date || article?.slug)}"${l === lang ? ' aria-current="true"' : ''}>${['EN', 'DE', '中文'][i]}</a>`).join('') + '</div>'
 
 const demandList = l => demands[l].map(item => { const [title, text] = item.split('|'); return { title, text } })
-// Open on wide screens; folded on a phone, so the roundtables stay within reach.
-const demandFolds = () => '<div class="eight">' + demandList(lang).map(d => matchMedia('(min-width:761px)').matches ?
-  `<section><h3>${phrase(d.title)}</h3><p>${d.text}</p></section>` : `<details><summary>${phrase(d.title)}</summary><p>${d.text}</p></details>`).join('') + '</div>'
+// Open on wide screens; folded on a phone, so the roundtables stay within reach. Folding happens before the first paint.
+const fold = `<script>matchMedia('(min-width:761px)').matches||document.querySelectorAll('.eight section').forEach(s=>{const d=document.createElement('details'),m=document.createElement('summary');m.append(...s.firstChild.childNodes);d.append(m,s.lastChild);s.replaceWith(d)})</script>`
+const demandFolds = () => '<div class="eight">' + demandList(lang).map(d => `<section><h3>${phrase(d.title)}</h3><p>${d.text}</p></section>`).join('') + '</div>' + fold
 const slogan = l => l === 'zh' ? '反对种族主义、<wbr>性别压迫<wbr>与国家暴力。' : words[l][1]
 
 function intro() {
@@ -62,18 +65,11 @@ function intro() {
   return `${name} is a Berlin-based series of ${link('rallies', 'rallies')}, ${link('demonstrations', 'demonstrations')}, ${link('roundtables', 'community roundtables')} and ${link('art', 'collective art projects')} in support of the ${tag} movement.`
 }
 
-// A roundtable counts as past once its day in Berlin is over.
-const berlinToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date())
-const nextRound = roundtables.find(r => r.date >= berlinToday)
 const shortDate = date => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(date))
 const longDate = date => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(date))
-// The hand-drawn line always means the same thing: this one, now.
-const underline = '<svg class="under" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 8Q50 2 118 3Q70 4 34 9"/></svg>'
-const roundLink = r => `<a href="#${lang}/roundtables/${r.date}"${session === r ? ' aria-current="date"' : ''}><time datetime="${r.date}">${shortDate(r.date)}${r === nextRound ? underline : ''}</time> <span class="topic">${phrase(r[lang])}</span></a>`
-const programme = () => `<ol class="programme">` + roundtables.map((r, i) => {
-  const state = r === nextRound ? 'next' : r.date < berlinToday ? 'past' : ''
-  return `<li style="--i:${i}"${state ? ` class="${state}"` : ''}>${state ? `<span class="sr">${ui[lang][state]}: </span>` : ''}${roundLink(r)}</li>`
-}).join('') + '</ol>'
+const roundLink = r => `<a href="${path(lang, 'roundtables', r.date)}"${session === r ? ' aria-current="date"' : ''}><time datetime="${r.date}">${shortDate(r.date)}</time> <span class="topic">${phrase(r[lang])}</span></a>`
+// site.js marks the next and the past sessions, because the date changes after the page is built.
+const programme = () => `<ol class="programme" data-next="${ui[lang].next}" data-past="${ui[lang].past}">` + roundtables.map((r, i) => `<li style="--i:${i}">${roundLink(r)}</li>`).join('') + '</ol>'
 
 /* Inner pages */
 
@@ -84,7 +80,7 @@ const prints = [
   ['poster', () => t[23]], ['preview-en-1', () => t[24] + ' · EN 01'], ['preview-en-2', () => t[24] + ' · EN 02'],
   ['preview-de-1', () => t[24] + ' · DE 01'], ['preview-de-2', () => t[24] + ' · DE 02'], ['meeting-dec10', () => extra[lang][8]]
 ]
-const gallery = ids => '<div class="gallery">' + ids.map(i => `<button type="button" data-print="${i}"><img loading="lazy" src="assets/${prints[i][0]}.webp" alt=""><span>${prints[i][1]()}</span></button>`).join('') + '</div>'
+const gallery = ids => '<div class="gallery">' + ids.map(i => { const [file, name] = prints[i]; return `<a href="/assets/${file}.webp" data-print="${name()} · ${i === 5 ? extra[lang][0] : t[19]}"><img loading="lazy" src="/assets/${file}.webp" alt=""><span>${name()}</span></a>` }).join('') + '</div>'
 const viewer = () => `<dialog id="viewer" aria-labelledby="caption"><div class="tools"><button type="button" data-step="-1">← ${t[41]}</button><button type="button" data-step="1">${t[42]} →</button><button type="button" data-close>${t[40]} ×</button></div><img alt=""><p id="caption"></p></dialog>`
 
 const marchPart = () => part(bulletin[lang][0], para(t[15]) + para(link('involved', t[5])) + para(news()),
@@ -143,44 +139,79 @@ const typefaces = '<a href="https://typotheque.genderfluid.space/" target="_blan
 const colophon = () => `<footer><p>${link('home', 'Let Asians Live · Berlin')}</p><p>${mail()}</p>
   <p class="type">${ui[lang].type}: ${typefaces}</p></footer>`
 
-function render() {
-  const [l, id, detail, version] = location.hash.slice(1).split('/')
-  const before = { lang, page, article }
-  lang = languages.includes(l) ? l : 'en'
-  page = id && Object.hasOwn(views, id) && (id !== 'articles' || articles.length) ? id : 'home'
-  t = words[lang]
-  session = page === 'roundtables' ? roundtables.find(r => r.date === detail) : undefined
-  article = page === 'articles' ? articles.find(a => a.slug === detail) : undefined
-  articleLang = version
-  document.documentElement.lang = htmlLang(lang)
-  document.body.dataset.page = article ? 'article' : page
-  document.title = 'Let Asians Live · ' + (session ? session[lang] : article ? article.texts[textFor(article, articleLang)].title : page === 'home' ? t[2] : pageTitle())
-  document.getElementById('app').innerHTML = page === 'home' ? home() :
-    masthead() + (article ? `<main>${articlePage()}</main>` : `<main class="inner">${band()}<div class="stack">${views[page]()}</div></main>`) + colophon()
-  if (page === 'home') startHome()
-  if (page === 'memorial') startMemorial()
-  if (page === 'articles') startArticle()
-  if (document.getElementById('viewer')) startViewer()
-  // Changing the language keeps the reader's place.
-  if (before.page !== page || before.article !== article || before.lang === lang) scrollTo(0, 0)
+/* The whole document */
+
+const site = 'https://letasianslive.github.io'
+const plain = html => html.replace(/<(script|h\d)[\s\S]*?<\/\1>|<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+const quote = text => text.replace(/&(?!\w+;)/g, '&amp;').replace(/"/g, '&quot;')
+// Search results and shared links show this text. It always repeats something the page itself says.
+const summary = () => plain(session ? `${longDate(session.date)}${lang === 'zh' ? '。' : '. '}${roundtableInvite[lang]}` :
+  article ? article.texts[textFor(article)].lead.slice(0, 200) :
+  ({ home: intro, about: () => t[12], events: () => t[18], archive: () => t[21], rallies: () => t[21], demonstrations: () => `${t[43]} · ${t[3]} · ${bulletin[lang][1]}${lang === 'zh' ? '。' : '. '}${t[15]}`,
+    roundtables: () => t[18], art: () => artText[lang][2], resources: () => support.lead[lang], involved: () => t[38], volunteer: () => t[38],
+    donate: () => t[30], demands: () => demandList(lang).map(d => d.title).join(' · '), memorial: () => wallText[lang][3], articles: () => navLabels()[3] })[page]())
+
+// Links that were shared before the pages had addresses of their own: #zh/roundtables/2027-01-23
+const oldLinks = () => `<script>(m=>{if(m){const p=${JSON.stringify(pages())};let a=m[2]&&m[2]!=='home'?m[2].replace(/\\/$/,'')+'/':'';if(!p.includes(a))a=p.includes(a.split('/')[0]+'/')?a.split('/')[0]+'/':'';location.replace(m[1]==='en'&&!a?'/':'/'+m[1]+'/'+a)}})(location.hash.match(/^#(en|de|zh)(?:\\/(.*))?$/))</script>`
+
+// Every page of one language, as the part of the address after the language.
+const pages = () => Object.keys(views).filter(id => id !== 'articles' || articles.length).flatMap(id =>
+  [id + '/', ...(id === 'roundtables' ? roundtables.map(r => `${id}/${r.date}/`) : id === 'articles' ? articles.map(a => `${id}/${a.slug}/`) : [])])
+
+function setPage(l, id = 'home', detail) {
+  lang = l
+  page = id
+  t = words[l]
+  session = id === 'roundtables' ? roundtables.find(r => r.date === detail) : undefined
+  article = id === 'articles' ? articles.find(a => a.slug === detail) : undefined
 }
 
-function startViewer() {
-  const box = document.getElementById('viewer'), buttons = [...document.querySelectorAll('[data-print]')]
-  let at = 0
-  const show = i => {
-    at = (i + buttons.length) % buttons.length
-    const id = +buttons[at].dataset.print, [file, name] = prints[id]
-    const label = name() + ' · ' + (id === 5 ? extra[lang][0] : t[19])
-    box.querySelector('img').src = `assets/${file}.webp`
-    box.querySelector('img').alt = name()
-    box.querySelector('#caption').textContent = label
-    if (!box.open) box.showModal()
-    box.scrollTop = 0
-  }
-  buttons.forEach((b, i) => b.onclick = () => show(i))
-  box.querySelectorAll('[data-step]').forEach(b => { b.hidden = buttons.length < 2; b.onclick = () => show(at + +b.dataset.step) })
-  box.querySelector('[data-close]').onclick = () => box.close()
-  box.onkeydown = e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1) }
-  box.onclick = e => { if (e.target === box) box.close() }
+function frame(body, { title, head = '', name = page }) {
+  return `<!doctype html>
+<html lang="${htmlLang(lang)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${quote(title)}</title>
+${head}<link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/home.css">
+<noscript><style>.menu button,.filters{display:none!important}.menu nav{display:flex!important}.life[hidden]{display:block!important;margin:0;padding:0 var(--edge) 1em}</style></noscript>
+<script src="/site.js" defer></script>
+${page === 'memorial' ? '<script src="/memorial.js" defer></script>\n' : ''}</head>
+<body data-page="${name}">
+${body}
+</body>
+</html>
+`
+}
+
+function documentFor(l, id, detail) {
+  setPage(l, id, detail)
+  const title = 'Let Asians Live · ' + (session ? session[lang] : article ? article.texts[textFor(article)].title : page === 'home' ? t[2] : pageTitle())
+  const here = k => site + path(k, page, detail), about = quote(summary())
+  const head = `<meta name="description" content="${about}">
+<link rel="canonical" href="${here(lang)}">
+${languages.map(k => `<link rel="alternate" hreflang="${htmlLang(k)}" href="${here(k)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${here('en')}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Let Asians Live">
+<meta property="og:title" content="${quote(title)}">
+<meta property="og:description" content="${about}">
+<meta property="og:url" content="${here(lang)}">
+${page === 'home' && lang === 'en' ? oldLinks() + '\n' : ''}`
+  return frame(page === 'home' ? home() :
+    masthead() + (article ? `<main>${articlePage()}</main>` : `<main class="inner">${band()}<div class="stack">${views[page]()}</div></main>`) + colophon(),
+  { title, head, name: article ? 'article' : page })
+}
+
+// GitHub Pages shows this for an address that does not exist.
+function missingPage() {
+  setPage('en', 'missing')
+  const lines = [['en', 'This page does not exist.', 'Home'], ['de', 'Diese Seite gibt es nicht.', 'Startseite'], ['zh', '这个页面不存在。', '首页']]
+  return frame(masthead().replace(/\/missing\//g, '/') + `<main class="inner"><div class="band"><h1 class="title">404</h1></div><div class="stack">` +
+    lines.map(([l, text, go]) => `<p lang="${htmlLang(l)}">${text} <a href="${path(l)}">${go}</a></p>`).join('') + '</div></main>' + colophon(),
+  { title: 'Let Asians Live · 404', head: '<meta name="robots" content="noindex">\n' })
 }
