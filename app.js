@@ -93,9 +93,8 @@ const rallyPart = () => part(t[20], para(t[21]) + gallery([0, 1, 2, 3, 4]), `<p 
 const meetingPart = () => part(labels[lang][2], para(extra[lang][1]) + gallery([5]), `<p class="when">${extra[lang][0]}</p>`)
 
 function behindPart() {
-  const [title, text, rest] = behind[lang]
-  return part(title, para(text.replace('PILIPATA', external(instagram, 'PILIPATA', ''))) + '<ul class="partners">' + partners.map(p =>
-    `<li><span class="partner" translate="no">${p.url ? external(p.url, p.name, '') : p.name}</span>${p[lang] ? `<span>${p[lang]}</span>` : ''}</li>`).join('') + `</ul>` + para(rest))
+  const [title, text] = behind[lang]
+  return part(title, para(text.replace('PILIPATA', external(instagram, 'PILIPATA', ''))))
 }
 
 const views = {

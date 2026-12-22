@@ -75,10 +75,6 @@ main{padding:0 var(--edge) 4em}
 .live dt{font-style:italic;font-size:1.35em;line-height:1.2}
 .live:lang(zh) dt{font-style:normal;font-weight:600}
 .live dd{margin:.25em 0 1.3em}
-.partners{list-style:none;margin:1.2em 0 0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.75em 1.5em;align-items:baseline}
-.partners li{display:contents}
-.partner a{text-decoration-thickness:.06em}
-.partners+p{margin-top:.75em!important}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,11em),1fr));gap:1.4em 1em;margin-top:1.4em;align-items:end}
 .gallery button{text-align:left;font-family:var(--sans);font-size:.85em;line-height:1.25}
 .gallery img{display:block;width:100%;margin-bottom:.5em}
@@ -251,10 +247,6 @@ footer p:nth-child(2){margin-right:auto}
   .part header{margin-bottom:.9em}
   .contacts{grid-template-columns:1fr;gap:1.4em}
   .contacts h3+p a,.sources a{padding:.35em 0}
-  .partners{display:block}
-  .partners li{display:block;margin-top:.9em}
-  .partners span{display:block}
-  .partner a{display:inline-block;padding:.35em 0}
   .programme a{min-height:44px;align-items:baseline}
   .wall-head p{width:100%}
   .filters{flex-basis:100%;max-width:none}

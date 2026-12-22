@@ -88,19 +88,9 @@ const crowdAlt={
  de:'Menschen von hinten bei der Kundgebung in Berlin am 13. Dezember 2026 mit selbst gemalten Schildern: „Reis für alle, Hass für keinen!“ und „Justice for Jacky, no more silence“',
  zh:'2026 年 12 月 13 日柏林集会上人群的背影，手举自制标语：“Reis für alle, Hass für keinen!”（米饭给所有人，仇恨一个也不给）和 “Justice for Jacky, no more silence”（为 Jacky 讨回公道，不再沉默）'
 }
-// Who is behind it. A name may go without a link or description.
+// Who is behind it.
 const behind={
- en:['Who we are','<i>Let Asians Live</i> was initiated by the PILIPATA community in Berlin. It is made together by Asian people from across the diaspora, community groups, organisations and researchers. Taking part:','and others.'],
- de:['Wer wir sind','Die Community PILIPATA in Berlin hat die Reihe <i lang="en">Let Asians Live</i> ins Leben gerufen. Asiatische Menschen aus der Diaspora, Communitys, Organisationen und Forschende gestalten sie gemeinsam. Mit dabei:','und andere.'],
- zh:['我们是谁','<i lang="en">Let Asians Live</i> 由柏林的 PILIPATA 社群发起，由散居各地的亚裔、社群、机构和研究者共同完成。参与者包括：','还有更多人。']
+ en:['Who we are','<i>Let Asians Live</i> was initiated by the PILIPATA community in Berlin. It is made together by Asian people from across the diaspora, community groups, organisations and researchers.'],
+ de:['Wer wir sind','Die Community PILIPATA in Berlin hat die Reihe <i lang="en">Let Asians Live</i> ins Leben gerufen. Asiatische Menschen aus der Diaspora, Communitys, Organisationen und Forschende gestalten sie gemeinsam.'],
+ zh:['我们是谁','<i lang="en">Let Asians Live</i> 由柏林的 PILIPATA 社群发起，由散居各地的亚裔、社群、机构和研究者共同完成。']
 }
-const partners=[
- {name:'UPWOMXN',url:'https://www.upwomxn.org/',
-  en:'United Proud Women, a non-profit for everyone with lived experience as a sexual minority woman',de:'United Proud Women, gemeinnützige Organisation für alle, die Erfahrungen als queere Frau gemacht haben',zh:'United Proud Women，非营利组织，面向所有有性少数女性生命经验的人'},
- {name:'GePGeMi e.V. / AAR',url:'https://www.gemi-berlin.de/',
-  en:'Runs AAR, the reporting office for anti-Asian racism',de:'Trägt die Meldestelle AAR für antiasiatischen Rassismus',zh:'反亚裔种族主义举报中心 AAR 的主办机构'},
- {name:'Kien Nghi Ha',url:'https://uni-tuebingen.de/en/208381',
-  en:'Researches the culture and politics of the Asian diaspora',de:'Forscht zu Kultur und Politik der asiatischen Diaspora',zh:'研究亚裔离散群体的文化与政治'},
- {name:'Register Marzahn-Hellersdorf',url:'https://berliner-register.de/register/marzahn-hellersdorf/',
-  en:'Documents right-wing and discriminatory incidents in the district',de:'Dokumentiert rechte und diskriminierende Vorfälle im Bezirk',zh:'记录该区的极右翼与歧视事件'}
-]
