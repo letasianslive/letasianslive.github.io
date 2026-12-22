@@ -1,0 +1,99 @@
+.front,.back{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3vw;align-items:start}
+.front{background:var(--yellow);margin:0 calc(var(--edge)*-1);padding:.2em var(--edge) 0;grid-template-columns:41.2vw 18.4vw 14.6vw minmax(0,1fr);column-gap:1.6vw;position:relative;overflow:clip}
+.menu{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-family:var(--sans)}
+.menu button{display:none}
+.menu .langs{order:2;margin-right:-.55em}
+.menu nav{display:flex;flex-wrap:wrap;gap:0 1.7em}
+.menu nav a{text-decoration:none;padding:.5em 0}
+.menu nav a:hover{text-decoration:underline}
+.front h1{grid-column:1/-1;margin:0;position:relative;z-index:1;pointer-events:none}
+/* The sentence goes on from the red word, in its red, where the stroke under it used to be. */
+.motto{grid-column:1/-1;justify-self:end;position:relative;z-index:1;color:var(--red);font:500 4.95vw/1 var(--serif);white-space:nowrap;letter-spacing:-.012em;margin:-2.4vw 0 1.2vw}
+.motto:lang(de){font-size:4.25vw;margin-top:-2vw}
+.motto:lang(zh){font-weight:700;letter-spacing:0;font-size:3.9vw;margin-top:-1.9vw}
+.front h2,.back h2,.against{font:900 clamp(27px,2.5vw,50px)/.98 var(--tall)}
+.front h2,.against{font-size:2.3vw}
+.front h2:lang(zh),.back h2:lang(zh),.against:lang(zh){font-weight:400;line-height:1.12}
+.against{text-wrap:balance;margin-bottom:.5em}
+.against:lang(en){max-width:8.3em}
+.against:lang(zh){word-break:keep-all}
+.back h2 a{text-decoration:none}
+.back h2 a:hover{text-decoration:underline}
+.hand{display:block;margin:.3em 0 .5em}
+.hand svg{width:min(100%,22vw)}
+.hand:hover{color:var(--ink)}
+.petition h2{margin-bottom:.35em}
+/* The crowd stands along the foot of the page; the text stands in the sky above the heads. */
+.crowd{grid-column:1/-1;display:block;width:100vw;max-width:none;height:auto;margin:0 0 0 calc(var(--edge)*-1)}
+.who,.march,.petition{grid-row:4;position:relative}
+.who{grid-column:2}.march{grid-column:3}.petition{grid-column:4}
+/* On a wide window the whole front fits the first screen. In a low window the name is set a little
+   lower, and the foot of the crowd runs off the page. */
+@media(min-width:1261px){
+  .front{height:clamp(47vw,100svh,66vw);grid-template-rows:auto auto auto 1fr;font-size:clamp(15px,1.2vw,23px);line-height:1.38;--top:1.1vw}
+  .front:lang(de){font-size:clamp(14px,1.12vw,22px);--top:2vw}
+  .front:lang(de) :is(h2,.against){font-size:2.12vw}
+  .front:lang(de) .against{margin-bottom:.3em}
+  .front h1 svg{height:clamp(18.7vw,100svh - 32.5vw,21.93vw)}
+  .front h2,.against{font-size:2.3vw}
+  .who,.march,.petition{margin-top:.7vw}
+  .hand{margin:.2em 0 .35em}
+  .hand svg{width:13.4vw}
+  .crowd{position:absolute;grid-row:3/5;left:0;top:max(var(--top),100% - 35.03vw)}
+}
+.go{margin-top:.45em}
+.go a{font-style:italic;font-size:1.22em;color:var(--redtext)}
+.go a:lang(zh){font-style:normal;font-size:1.08em;font-weight:600}
+.back{padding-top:2vw}
+.claims{grid-column:1/3}
+.claims header{display:flex;align-items:baseline;gap:.9em;margin-bottom:1.1em}
+.weeks .programme{margin-top:1.1em;font-size:1.12em;line-height:1.2}
+.weeks li+li{margin-top:.62em}
+.weeks li a{display:grid;grid-template-columns:3.2em 1fr;align-items:baseline}
+.weeks:lang(zh) li a{grid-template-columns:4.6em 1fr}
+.weeks time{font:800 1.2em/1 var(--tall);color:var(--redtext);width:max-content}
+.weeks:lang(zh) time{font-weight:400;font-size:1.02em}
+.weeks:lang(de) li a{grid-template-columns:3.8em 1fr}
+.weeks .go{margin-top:1.3em}
+.reads{margin-top:3.4em}
+.titles{margin-top:.8em}
+.titles li+li{margin-top:.8em}
+.titles .name{font-size:1.24em;line-height:1.16;padding:0}
+.titles .when{margin-top:.1em;font-size:.9em}
+
+@media(max-width:1260px){
+  .front{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3vw}
+  .front h2,.against{font-size:clamp(25px,2.9vw,34px)}
+  .who,.march,.petition{padding-bottom:0}
+  .who{grid-column:1}.march{grid-column:2}.petition{grid-column:3}
+  .crowd{grid-row:5;margin-top:1.4vw}
+  .who,.march,.petition{margin-top:1.4vw}
+}
+@media(max-width:760px){
+  .front{display:flex;flex-direction:column;align-items:stretch;padding:.4em var(--edge) 0;position:relative}
+  .front h1{margin:1vw 0 0}
+  .motto,.motto:lang(de),.motto:lang(zh){font-size:6.2vw;line-height:1.12;margin:-3.42em 0 0;align-self:flex-start;color:#a81808} /* beside LIVE; a darker red, because the letters are small */
+  .motto:lang(de){font-size:5.6vw}
+  .motto:lang(zh){font-size:5vw;line-height:1.3;margin-top:-3.95em}
+  .motto span{display:block}
+  .front .line-mark{display:none}
+  .front .stack-mark{display:block}
+  .menu{flex-wrap:wrap}
+  .menu button{display:block;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+  .menu .langs a{min-height:44px;display:flex;align-items:center}
+  .menu nav{display:none;order:3;width:100%;background:var(--ink);color:var(--yellow);padding:.5em 1em;font-size:1.25em}
+  .menu nav a{min-height:44px;display:flex;align-items:center;width:100%}
+  .menu nav a:hover{color:inherit}
+  .menu button[aria-expanded=true]~nav{display:grid}
+  .front h2,.back h2,.against{font-size:36px}
+  .who{margin-top:1.3em}
+  .march,.petition{margin-top:1.9em}
+  .hand{margin:.5em 0 .8em}
+  .hand svg{width:62vw}
+  .crowd{order:9;height:64vw;object-fit:cover;object-position:0 100%;margin-top:1em}
+  .go a{display:inline-block;padding:.45em 0}
+  .back{display:flex;flex-direction:column;padding-top:2.4em;gap:2.8em}
+  .claims header{margin-bottom:.4em}
+  .claims details{margin:0}
+  .weeks li+li{margin-top:.2em}
+}
