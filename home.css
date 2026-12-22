@@ -52,7 +52,7 @@
 .weeks li a{display:grid;grid-template-columns:3.2em 1fr;align-items:baseline}
 .weeks:lang(zh) li a{grid-template-columns:4.6em 1fr}
 .weeks time{font:800 1.2em/1 var(--tall);color:var(--redtext);width:max-content}
-.weeks:lang(zh) time{font-weight:400;font-size:1.02em}
+.weeks:lang(zh) time{font:500 1em/1.2 var(--serif);font-variant-numeric:lining-nums}
 .weeks:lang(de) li a{grid-template-columns:3.8em 1fr}
 .weeks .go{margin-top:1.3em}
 .reads{margin-top:3.4em}

@@ -101,7 +101,7 @@ main{padding:0 var(--edge) 4em}
 .part .programme a{display:grid;grid-template-columns:4.6em 1fr}
 .stack>.programme time,.part .programme time{font:800 1em/1 var(--tall);color:var(--redtext)}
 .part .programme time{font-size:1.25em}
-:is(.stack>.programme,.part .programme) time:lang(zh){font-weight:400}
+:is(.stack>.programme,.part .programme) time:lang(zh){font:500 1em/1.2 var(--serif);font-variant-numeric:lining-nums}
 .programme a:is(:hover,[aria-current]) .topic{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.16em}
 .draft{color:var(--redtext)}
 /* Demands speak in the poster face, the roundtables' questions in the reading face. */
@@ -230,6 +230,8 @@ footer p:nth-child(2){margin-right:auto}
   .demands-full p{font-size:1.08em;margin-top:.5em}
   .stack>p{margin-left:0}
   .stack>.programme a,.part .programme a{grid-template-columns:3.6em 1fr;column-gap:0}
+  .stack>.programme:lang(zh){font-size:18px}
+  :is(.stack>.programme,.part .programme) a:lang(zh){grid-template-columns:4.4em 1fr}
   .reading>header{position:static;max-width:none;margin-bottom:1.6em;display:flex;flex-wrap:wrap;gap:0 1.4em;align-items:baseline}
   .reading>header p,.reading>header p+p{margin-top:0}
   .reading>header .note{width:100%;margin-top:.5em}
