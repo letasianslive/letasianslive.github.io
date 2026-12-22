@@ -74,8 +74,7 @@ main{padding:0 var(--edge) 4em}
 .live dd{margin:.25em 0 1.3em}
 .partners{list-style:none;margin:1.2em 0 0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.75em 1.5em;align-items:baseline}
 .partners li{display:contents}
-.partner{font:800 1.3em/1.1 var(--tall)}
-.partner a{text-decoration-thickness:.05em}
+.partner a{text-decoration-thickness:.06em}
 .partners+p{margin-top:.75em!important}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,11em),1fr));gap:1.4em 1em;margin-top:1.4em;align-items:end}
 .gallery button{text-align:left;font-family:var(--sans);font-size:.85em;line-height:1.25}
