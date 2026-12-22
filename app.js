@@ -23,9 +23,9 @@ const roundtableInvite = {
   zh: '想在柏林参加或合办圆桌讨论，或了解场地和无障碍信息，欢迎来信。'
 }
 const petitionText = {
-  en: ['Petition', 'We’re drafting a petition in Berlin. It’s not yet open for signatures. If you have suggestions or can help with legal questions, message PiLi PaTa on Instagram.'],
-  de: ['Petition', 'Wir arbeiten an einer Petition in Berlin. Unterschreiben könnt ihr sie noch nicht. Wenn ihr Ideen habt oder uns bei rechtlichen Fragen unterstützen könnt, schreibt PiLi PaTa auf Instagram.'],
-  zh: ['请愿', '我们正在起草柏林请愿书，尚未开放签名。如果你有建议，或愿意提供法律方面的协助，欢迎在 Instagram 私信 PiLi PaTa。']
+  en: ['Petition', 'We’re drafting a petition in Berlin. It’s not yet open for signatures. If you have suggestions or can help with legal questions, message PILIPATA on Instagram.'],
+  de: ['Petition', 'Wir arbeiten an einer Petition in Berlin. Unterschreiben könnt ihr sie noch nicht. Wenn ihr Ideen habt oder uns bei rechtlichen Fragen unterstützen könnt, schreibt PILIPATA auf Instagram.'],
+  zh: ['请愿', '我们正在起草柏林请愿书，尚未开放签名。如果你有建议，或愿意提供法律方面的协助，欢迎在 Instagram 私信 PILIPATA。']
 }
 const htmlLang = l => l === 'zh' ? 'zh-Hans' : l
 
@@ -38,7 +38,9 @@ const phrase = (text, l = lang) => l !== 'zh' || !segmenter ? text :
 
 const isCurrent = id => page === id || id === 'events' && eventPages.includes(page) || id === 'involved' && helpPages.includes(page)
 const link = (id, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="#${lang}/${id}"${isCurrent(id) ? ' aria-current="page"' : ''}>${label}</a>`
-const external = (href, label, cls = 'out') => `<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${href}">${label} ↗</a>`
+// Drawn, because phones turn the arrow character into an emoji.
+const arrow = '<svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 9 1M2.6 1H9V7.4"/></svg>'
+const external = (href, label, cls = 'out') => `<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${href}">${cls ? label.replace(/[^\s;<>]{0,8}$/, end => `<span class="end">${end}${arrow}</span>`) : label}</a>`
 const mail = (label = mailbox, subject = '') => `<a class="mail" href="mailto:${mailbox}${subject ? '?subject=' + encodeURIComponent(subject) : ''}">${label}</a>`
 const news = () => external(instagram, t[36] + ' · Instagram @pilipata.berlin')
 const navLabels = () => { const b = t[0].split('|'), n = navText[lang]; return [b[0], b[1], n[1], b[2], b[4], n[0]] }
@@ -92,8 +94,8 @@ const meetingPart = () => part(labels[lang][2], para(extra[lang][1]) + gallery([
 
 function behindPart() {
   const [title, text, rest] = behind[lang]
-  return part(title, para(text.replace('PILIPATA', external(instagram, 'PILIPATA', '').replace(' ↗', ''))) + '<ul class="partners">' + partners.map(p =>
-    `<li><span class="partner" translate="no">${p.url ? external(p.url, p.name, '').replace(' ↗', '') : p.name}</span>${p[lang] ? `<span>${p[lang]}</span>` : ''}</li>`).join('') + `</ul>` + para(rest))
+  return part(title, para(text.replace('PILIPATA', external(instagram, 'PILIPATA', ''))) + '<ul class="partners">' + partners.map(p =>
+    `<li><span class="partner" translate="no">${p.url ? external(p.url, p.name, '') : p.name}</span>${p[lang] ? `<span>${p[lang]}</span>` : ''}</li>`).join('') + `</ul>` + para(rest))
 }
 
 const views = {

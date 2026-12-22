@@ -27,6 +27,9 @@ button,input,select{font:inherit;color:inherit;background:none;border:0;border-r
 button,summary{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 svg{display:block}
+/* Keeps the arrow on the line of the last word. */
+.end{white-space:nowrap}
+.arrow{display:inline-block;margin-left:.22em;width:.58em;height:.58em;fill:none;stroke:currentColor;stroke-width:1.1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hand svg{fill:currentColor}
 .hand{color:var(--red)}
