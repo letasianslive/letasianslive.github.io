@@ -1,0 +1,28 @@
+# Only site entry points, public assets and published articles belong here.
+/*
+!/.gitignore
+!/.nojekyll
+!/*.js
+!/*.css
+!/*.html
+!/assets/
+!/articles/
+
+# Local notes, drafts and private files
+/tools/
+/README.md
+.*
+!/.gitignore
+!/.nojekyll
+*~
+*.bak
+*.pem
+*.key
+*.p12
+*.pfx
+*.env
+*.log
+*.zip
+[Dd]raft*
+*.[Dd]raft.*
+node_modules/
