@@ -17,7 +17,7 @@ const navText={
 const marchDate=()=>`<time datetime="2027-02-28" title="${t[3]}"><span class="sr">${t[3]}</span><svg viewBox="30 -70 4430 860" aria-hidden="true"><path d="${hand.date}"/></svg></time>`
 const roundtables=[
  {date:'2027-01-09',
-  zh:'诉诸国家政府之外：个人如何反抗、组织与联结',
+  zh:'制度之外：我们如何行动、互助与联结',
   en:'Beyond the State: How Can We Resist, Organise and Connect?',
   de:'Jenseits des Staates: Wie können wir Widerstand leisten, uns organisieren und vernetzen?'},
  {date:'2027-01-16',
