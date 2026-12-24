@@ -37,7 +37,7 @@ const roundtables=[
   en:'Racism and Colonialism within Asian Communities',
   de:'Rassismus und Kolonialismus in asiatischen Communities'},
  {date:'2027-02-20',
-  zh:'劳工、住房、警察管控与国家暴力',
+  zh:'劳工、住房、管控与国家暴力',
   en:'Labour, Housing, Policing and State Violence',
   de:'Arbeit, Wohnen, Polizieren und staatliche Gewalt'}
 ]

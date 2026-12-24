@@ -34,8 +34,10 @@ const htmlLang = l => l === 'zh' ? 'zh-Hans' : l
 
 // Chinese titles break between words, never inside one.
 const segmenter = new Intl.Segmenter('zh', { granularity: 'word' })
+// Words the segmenter does not know and would split.
+const whole = [['管<wbr>控', '管控'], ['规<wbr>训', '规训'], ['再<wbr>生产', '再生产']]
 const phrase = (text, l = lang) => l !== 'zh' ? text :
-  '<span class="ph">' + [...segmenter.segment(text)].map(s => s.segment).reduce((out, s) => out + (/^[\p{P}的]/u.test(s) || /[「（]$/.test(out) || !out ? '' : '<wbr>') + s, '') + '</span>'
+  '<span class="ph">' + whole.reduce((out, [a, b]) => out.replace(a, b), [...segmenter.segment(text)].map(s => s.segment).reduce((out, s) => out + (/^[\p{P}的]/u.test(s) || /[「（]$/.test(out) || !out ? '' : '<wbr>') + s, '')) + '</span>'
 
 /* Pieces */
 
