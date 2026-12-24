@@ -37,9 +37,9 @@ const roundtables=[
   en:'Racism and Colonialism within Asian Communities',
   de:'Rassismus und Kolonialismus in asiatischen Communities'},
  {date:'2027-02-20',
-  zh:'劳工、住房、管控与国家暴力',
-  en:'Labour, Housing, Policing and State Violence',
-  de:'Arbeit, Wohnen, Polizieren und staatliche Gewalt'}
+  zh:'劳工、阶级、住房与制度暴力',
+  en:'Labour, Class, Housing and State Violence',
+  de:'Arbeit, Klasse, Wohnen und staatliche Gewalt'}
 ]
 const bulletin={
  en:['Berlin march', 'Provisional date', 'Join the march', 'Attend or co-host a session'],
