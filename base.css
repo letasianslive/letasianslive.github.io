@@ -183,7 +183,7 @@ footer p:nth-child(2){margin-right:auto}
 .onward{margin-top:3.5em;font-size:1.25em}
 
 /* Memorial */
-[data-page=memorial]{--paper:#22060f;--red:#e8432b;--ink:#f9f8f4;--redtext:#a9c8bf;--stroke:#a9c8bf;--joint:#624850;color-scheme:dark}
+[data-page=memorial]{--paper:#141412;--red:#e8432b;--ink:#fff;--redtext:#efc55a;--stroke:#efc55a;--joint:#55524a;color-scheme:dark}
 [data-page=memorial] .bar{background:var(--paper);--under:var(--paper)}
 [data-page=memorial] .band{all:unset}
 [data-page=memorial] .title{position:absolute;clip-path:inset(50%)}
@@ -202,11 +202,11 @@ footer p:nth-child(2){margin-right:auto}
 .yr{font-size:.62em;color:var(--redtext);margin-bottom:.25em}
 .who{position:relative}
 .name:hover .who{color:var(--redtext)}
-.quiet li:not(.open,.room){color:#ab9a9f}
-#names .unlisted{font-style:italic;font-size:clamp(17px,1.5vw,28px);color:#d5cacd}
+.quiet li:not(.open,.room){color:#aaa69b}
+#names .unlisted{font-style:italic;font-size:clamp(17px,1.5vw,28px);color:#c9c5b8}
 #names .unlisted:lang(zh){font-style:normal}
 /* An opened stone turns white and the row below it opens with it. */
-#names :is(.open,.room){--paper:#f9f8f4;--ink:#360a1a;--red:#ca230c;--redtext:#ca230c;--stroke:var(--red);color-scheme:light}
+#names :is(.open,.room){--paper:#fff;--ink:#141412;--red:#ca230c;--redtext:#ca230c;--stroke:var(--red);color-scheme:light}
 #names .open{margin-bottom:-1px;position:relative}
 #names .room{flex-basis:100%;padding:.9em var(--edge) 1.6em}
 .life{max-width:36em;margin-left:clamp(0px,var(--x,0px),100% - 36em);animation:room .7s ease-out}
