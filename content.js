@@ -32,18 +32,14 @@ const roundtables=[
   zh:'性别、身体与规范的再生产',
   en:'Gender, the Body and the Reproduction of Norms',
   de:'Geschlecht, Körper und die Reproduktion von Normen'},
- {date:'2027-02-06',
-  zh:'劳工、阶级与住房',
-  en:'Labour, Class and Housing',
-  de:'Arbeit, Klasse und Wohnen'},
  {date:'2027-02-13',
   zh:'亚裔内部的种族主义与殖民主义',
   en:'Racism and Colonialism within Asian Communities',
   de:'Rassismus und Kolonialismus in asiatischen Communities'},
  {date:'2027-02-20',
-  zh:'国家与警察暴力',
-  en:'State and Police Violence',
-  de:'Staatliche Gewalt und Polizeigewalt'}
+  zh:'劳工、住房、警察管控与国家暴力',
+  en:'Labour, Housing, Policing and State Violence',
+  de:'Arbeit, Wohnen, Polizieren und staatliche Gewalt'}
 ]
 const bulletin={
  en:['Berlin march', 'Provisional date', 'Join the march', 'Attend or co-host a session'],
