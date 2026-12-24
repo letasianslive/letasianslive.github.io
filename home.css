@@ -1,12 +1,15 @@
 .front,.back{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3vw;align-items:start}
 .front{background:var(--ground);margin:0 calc(var(--edge)*-1);padding:.2em var(--edge) 0;grid-template-columns:41.2vw 18.4vw 14.6vw minmax(0,1fr);column-gap:1.6vw;position:relative;overflow:clip}
-.menu{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-family:var(--sans)}
+.menu{position:relative;z-index:2;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-family:var(--sans)}
 .menu button{display:none}
 .menu .langs{order:2;margin-right:-.55em}
 .menu nav{display:flex;flex-wrap:wrap;gap:0 1.7em}
 .menu nav a{text-decoration:none;padding:.5em 0}
 .menu nav a:hover{text-decoration:underline}
+/* The name leads to About. Only the letters take the click, because the A reaches into the menu. */
 .front h1{grid-column:1/-1;margin:0;position:relative;z-index:1;pointer-events:none}
+.front h1 a{display:block;text-decoration:none;color:inherit}
+.front h1 path{pointer-events:auto}
 /* In the ink of LET and LIVE: red is kept for the handwriting, the name and the date. */
 .motto{grid-column:1/-1;justify-self:end;position:relative;z-index:1;color:var(--ink);font:500 4.95vw/1 var(--serif);white-space:nowrap;letter-spacing:-.012em;margin:-2.4vw 0 1.2vw}
 .motto:lang(de){font-size:4.25vw;margin-top:-2vw}
@@ -21,7 +24,6 @@
 .back h2 a:hover{text-decoration:underline}
 .hand{display:block;margin:.3em 0 .5em}
 .hand svg{width:min(100%,22vw)}
-.hand:hover{color:var(--ink)}
 .petition h2{margin-bottom:.35em}
 /* The crowd stands along the foot of the page; the text stands in the sky above the heads. */
 .crowd{grid-column:1/-1;display:block;width:100vw;max-width:none;height:auto;margin:0 0 0 calc(var(--edge)*-1)}
@@ -31,7 +33,10 @@
    lower, and the foot of the crowd runs off the page. */
 @media(min-width:1261px){
   .front{height:clamp(47vw,100svh,66vw);grid-template-rows:auto auto auto 1fr;font-size:clamp(15px,1.2vw,23px);line-height:1.38;--top:1.1vw}
-  .front:lang(de){font-size:clamp(14px,1.12vw,22px);--top:2vw}
+  /* One size of reading text on the whole page; a little smaller in German, whose words are longer. */
+  .back{font-size:clamp(15px,1.2vw,23px)}
+  :is(.front,.back):lang(de){font-size:clamp(14px,1.12vw,22px)}
+  .front:lang(de){--top:2vw}
   .front:lang(de) :is(h2,.against){font-size:2.12vw}
   .front:lang(de) .against{margin-bottom:.3em}
   .front h1 svg{height:clamp(18.7vw,100svh - 32.5vw,21.93vw)}
@@ -42,18 +47,21 @@
   .crowd{position:absolute;grid-row:3/5;left:0;top:max(var(--top),100% - 35.03vw)}
 }
 .go{margin-top:.45em}
-.go a{font-style:italic;font-size:1.22em;color:var(--redtext)}
-.go a:lang(zh){font-style:normal;font-size:1.08em;font-weight:600}
+.go a{color:var(--redtext);font-weight:500}
+.go a:lang(zh){font-weight:600}
+/* Four links in one sentence: the lines stay, but quieter than the words. */
+.who a{text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.who a:hover{text-decoration-color:currentColor}
 .back{padding-top:2vw}
 .claims{grid-column:1/3}
 .claims header{display:flex;align-items:baseline;gap:.9em;margin-bottom:1.1em}
-.weeks .programme{margin-top:1.1em;font-size:1.12em;line-height:1.2}
-.weeks li+li{margin-top:.62em}
-.weeks li a{display:grid;grid-template-columns:3.2em 1fr;align-items:baseline}
-.weeks:lang(zh) li a{grid-template-columns:4.6em 1fr}
-.weeks time{font:800 1.2em/1 var(--tall);color:var(--redtext);width:max-content}
-.weeks:lang(zh) time{font:500 1em/1.2 var(--serif);font-variant-numeric:lining-nums}
-.weeks:lang(de) li a{grid-template-columns:3.8em 1fr}
+.weeks .programme{margin-top:1.1em;line-height:1.3}
+.weeks li+li{margin-top:.85em}
+.weeks li a{display:grid;grid-template-columns:3.7em 1fr;align-items:baseline}
+.weeks:lang(zh) li a{grid-template-columns:5.2em 1fr}
+.weeks time{font:800 1.42em/1 var(--tall);color:var(--redtext);width:max-content}
+.weeks:lang(zh) time{font:600 1.15em/1.2 var(--serif);font-variant-numeric:lining-nums}
+.weeks:lang(de) li a{grid-template-columns:4.4em 1fr}
 .weeks .go{margin-top:1.3em}
 .reads{margin-top:3.4em}
 .titles{margin-top:.8em}
