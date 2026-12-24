@@ -94,3 +94,20 @@ const behind={
  de:['Wer wir sind','Die Community PILIPATA in Berlin hat die Reihe <i lang="en">Let Asians Live</i> ins Leben gerufen. Asiatische Menschen aus der Diaspora, Communitys, Organisationen und Forschende gestalten sie gemeinsam.'],
  zh:['我们是谁','<i lang="en">Let Asians Live</i> 由柏林的 PILIPATA 社群发起，由散居各地的亚裔、社群、机构和研究者共同完成。']
 }
+// The first two words of the name. Only the texts are used; the headings are in app.js.
+const whyAsian={
+ en:['Why we say <i>Asian</i>',
+  'BIPoC (Black, Indigenous and People of Colour) names a political alliance of racialised people. Asian people are part of it. Within this alliance, racialisation takes different forms: Asians are called a “model minority”, a label used to disparage other migrants; Asian women and queer people are sexualised; during the pandemic, disease was blamed on Asians.',
+  '“Asian” is itself multiple and intersectional. It spans different regions, languages, histories of migration, genders and classes.'],
+ de:['Warum wir <i>asiatisch</i> sagen',
+  'BIPoC (Black, Indigenous and People of Color) bezeichnet ein politisches Bündnis rassifizierter Menschen. Asiatische Menschen gehören dazu. Innerhalb dieses Bündnisses nimmt Rassifizierung unterschiedliche Formen an: Asiatische Menschen gelten als „Vorzeigeminderheit“, und damit werden andere Migrant*innen abgewertet; asiatische Frauen und queere Menschen werden sexualisiert; in der Pandemie wurde asiatischen Menschen die Krankheit angelastet.',
+  '„Asiatisch“ ist selbst vielfältig und intersektional. Das Wort umfasst verschiedene Regionen, Sprachen, Migrationsgeschichten, Geschlechter und Klassen.'],
+ zh:['为什么说「亚裔」',
+  'BIPoC（Black, Indigenous and People of Colour）是被种族化的人结成的政治联盟，亚裔也在其中。联盟之内，种族化的方式并不相同：亚裔被称为「模范少数族裔」，用以贬低其他移民；亚裔女性与酷儿被情欲化；疫情中，疾病被归咎于亚裔。',
+  '「亚裔」同样具有多重性与交叉性，涵盖不同的地区、语言、迁徙历史、性别与阶级。']
+}
+const whyLet={
+ en:['Why we say <i>let</i>','To <i>let</i> is to allow. The word presupposes that one side may grant and the other must wait. Borders, residence and asylum law work this way. So do language and other social norms: they delimit which speech can be understood, and thereby who can speak as a subject. We use the word to make a demand, and at the same time contest this power to grant.'],
+ de:['Warum wir <i lang="en">let</i> sagen','<i lang="en">Let</i> heißt „lassen“, auch „erlauben“. Das Wort setzt voraus, dass die eine Seite gewähren darf und die andere warten muss. So funktionieren Grenzen, Aufenthalts- und Asylrecht. So wirken auch die Sprache und andere soziale Normen: Sie legen fest, welches Sprechen verstanden werden kann, und damit, wer als Subjekt sprechen kann. Wir formulieren mit diesem Wort eine Forderung und stellen zugleich diese Macht, zu gewähren, infrage.'],
+ zh:['为什么说 <i lang="en">let</i>','<i lang="en">Let</i> 意为「允许」，预设了一方有权批准，另一方等待批准。边境、居留与庇护制度正是这样运作的。语言和其他社会规范也是：它们划定何种言说可被理解，由此划定谁能作为主体说话。我们以这个词提出要求，同时质疑这种批准的权力。']
+}

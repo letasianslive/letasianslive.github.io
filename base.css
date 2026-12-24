@@ -12,9 +12,11 @@
   --serif:Baskervvol,SerifSC,Baskerville,serif;
   --sans:Karrik,SansSC,Arial,sans-serif;
   --tall:Sofia,Lubrifont,'Arial Narrow',sans-serif;
-  --paper:#fff;--yellow:#efc55a;--ink:#141412;--red:#c81f0c;--redtext:#8f1404;
+  --paper:#f9f8f4;--ground:#a9c8bf;--ink:#360a1a;--red:#ca230c;--redtext:#ca230c;
   --edge:clamp(18px,2.8vw,56px);
 }
+/* Small red text on the green ground needs a deeper red to stay legible. */
+body:not([data-page=memorial]) :is(.front,.band,.bar){--redtext:#9c1607}
 :root:lang(zh){--serif:SerifSC,Baskervvol,serif;--sans:SansSC,Karrik,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -36,22 +38,22 @@ svg{display:block}
 .wm{display:block}
 .wm svg{width:100%;overflow:visible;fill:currentColor}
 .wm .stack-mark{display:none}
-.ink{fill:var(--red);stroke:var(--under,var(--yellow));paint-order:stroke;stroke-linejoin:round}
+.ink{fill:var(--red);stroke:var(--under,var(--ground));paint-order:stroke;stroke-linejoin:round}
 .tag,time{white-space:nowrap}
 .ph{word-break:keep-all}
 .langs{display:flex;flex:none;white-space:nowrap;gap:.2em}
 .langs a{padding:.5em .55em;text-decoration:none}
 .langs a[aria-current]{text-decoration:underline;text-decoration-thickness:.14em}
 
-.bar{display:flex;align-items:center;gap:.4em 2.4em;padding:.7em var(--edge);font-family:var(--sans);background:var(--yellow)}
+.bar{display:flex;align-items:center;gap:.4em 2.4em;padding:.7em var(--edge);font-family:var(--sans);background:var(--ground)}
 .bar .home{width:clamp(150px,13.5vw,240px);color:var(--ink);text-decoration:none}
 .bar nav{display:flex;flex-wrap:wrap;gap:0 1.5em;margin-left:auto}
 .bar nav a{padding:.5em 0;text-decoration:none}
 .bar nav a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-thickness:.12em}
 main{padding:0 var(--edge) 4em}
-/* Inner pages: the yellow band, then the same three columns as the home page. */
+/* Inner pages: the green band, then the same three columns as the home page. */
 .inner{padding-bottom:4em}
-.band{background:var(--yellow);margin:0 calc(var(--edge)*-1) 3.2vw;padding:1.4vw var(--edge) 1.7vw;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8em 3vw}
+.band{background:var(--ground);margin:0 calc(var(--edge)*-1) 3.2vw;padding:1.4vw var(--edge) 1.7vw;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8em 3vw}
 .title{font:900 clamp(50px,9.4vw,190px)/.84 var(--tall);letter-spacing:-.012em;margin-left:-.02em}
 .title:lang(zh){font-weight:400;letter-spacing:0;font-size:clamp(46px,7.4vw,150px);line-height:1.05}
 .question .title{font:500 clamp(36px,5.2vw,104px)/1 var(--serif);max-width:15em;text-wrap:balance}
@@ -72,15 +74,18 @@ main{padding:0 var(--edge) 4em}
 .era:lang(zh){font-weight:700;font-size:clamp(32px,4.4vw,90px)}
 .part+.era{margin-top:1.8em}
 .stack>p{margin:1.6em 0 0 calc((100% - 3vw)/3 + 3vw)}
+
 .live dt{font-style:italic;font-size:1.35em;line-height:1.2}
 .live:lang(zh) dt{font-style:normal;font-weight:600}
 .live dd{margin:.25em 0 1.3em}
+.live dd p+p{margin-top:.7em}
+.live:last-child dd:last-child{margin-bottom:0}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,11em),1fr));gap:1.4em 1em;margin-top:1.4em;align-items:end}
 .gallery a{text-decoration:none;text-align:left;font-family:var(--sans);font-size:.85em;line-height:1.25}
 .gallery img{display:block;width:100%;margin-bottom:.5em}
 .gallery a:hover span{text-decoration:underline}
 #viewer{border:0;padding:1em;width:min(96vw,920px);max-height:96dvh;background:var(--paper);color:var(--ink)}
-#viewer::backdrop{background:#111d}
+#viewer::backdrop{background:#22060fdd}
 #viewer img{display:block;max-width:100%;max-height:78dvh;margin:.6em auto}
 #viewer p{font-size:.9em}
 .tools{display:flex;flex-wrap:wrap;gap:0 1.6em;font-family:var(--sans)}
@@ -178,7 +183,7 @@ footer p:nth-child(2){margin-right:auto}
 .onward{margin-top:3.5em;font-size:1.25em}
 
 /* Memorial */
-[data-page=memorial]{--paper:#141412;--ink:#fff;--redtext:#efc55a;--stroke:#efc55a;--joint:#55524a;color-scheme:dark}
+[data-page=memorial]{--paper:#22060f;--red:#e8432b;--ink:#f9f8f4;--redtext:#a9c8bf;--stroke:#a9c8bf;--joint:#624850;color-scheme:dark}
 [data-page=memorial] .bar{background:var(--paper);--under:var(--paper)}
 [data-page=memorial] .band{all:unset}
 [data-page=memorial] .title{position:absolute;clip-path:inset(50%)}
@@ -197,11 +202,11 @@ footer p:nth-child(2){margin-right:auto}
 .yr{font-size:.62em;color:var(--redtext);margin-bottom:.25em}
 .who{position:relative}
 .name:hover .who{color:var(--redtext)}
-.quiet li:not(.open,.room){color:#aaa69b}
-#names .unlisted{font-style:italic;font-size:clamp(17px,1.5vw,28px);color:#c9c5b8}
+.quiet li:not(.open,.room){color:#ab9a9f}
+#names .unlisted{font-style:italic;font-size:clamp(17px,1.5vw,28px);color:#d5cacd}
 #names .unlisted:lang(zh){font-style:normal}
 /* An opened stone turns white and the row below it opens with it. */
-#names :is(.open,.room){--paper:#fff;--ink:#141412;--redtext:#8f1404;--stroke:var(--red);color-scheme:light}
+#names :is(.open,.room){--paper:#f9f8f4;--ink:#360a1a;--red:#ca230c;--redtext:#ca230c;--stroke:var(--red);color-scheme:light}
 #names .open{margin-bottom:-1px;position:relative}
 #names .room{flex-basis:100%;padding:.9em var(--edge) 1.6em}
 .life{max-width:36em;margin-left:clamp(0px,var(--x,0px),100% - 36em);animation:room .7s ease-out}

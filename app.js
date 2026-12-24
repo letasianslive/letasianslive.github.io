@@ -93,8 +93,11 @@ function behindPart() {
   return part(title, para(text.replace('PILIPATA', external(instagram, 'PILIPATA', ''))))
 }
 
+const wordParts = () => part({ en: 'The name', de: 'Der Name', zh: '关于名字' }[lang],
+  '<dl class="live">' + [['Let', whyLet], ['Asians', whyAsian]].map(([word, text]) => `<dt><i lang="en">${word}</i></dt><dd>${text[lang].slice(1).map(para).join('')}</dd>`).join('') + '</dl>')
+
 const views = {
-  about: () => part('Let Asians Live', para(intro()) + para(t[12])) + behindPart() +
+  about: () => part('Let Asians Live', para(intro()) + para(t[12])) + behindPart() + wordParts() +
     part({ en: 'What we mean by <i>live</i>', de: 'Was <i>leben</i> für uns heißt', zh: '我们如何理解 <i lang="en">live</i>' }[lang],
       '<dl class="live">' + meaning[lang].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('') + '</dl>' + para(link('demands', t[44]))) +
     part(t[13], para(t[14]) + para(mail())),
@@ -128,7 +131,7 @@ const pageTitle = () => ({
 
 /* Frame */
 
-// The yellow band of every inner page. A session's own question is its title.
+// The green band of every inner page. A session's own question is its title.
 const band = () => `<div class="band${session ? ' question' : ''}"><h1 class="title">${session ? session[lang].split(/(?<=[:：])\s*/).map(s => phrase(s)).join('<br>') : pageTitle()}</h1>` +
   (session ? `<p class="when">${longDate(session.date)}</p>` : page === 'demonstrations' ? `<div class="hand">${marchDate()}<p>${bulletin[lang][1]}</p></div>` :
     page === 'demands' ? `<p class="when">${t[7]}</p>` : '') + '</div>'
@@ -201,6 +204,11 @@ ${languages.map(k => `<link rel="alternate" hreflang="${htmlLang(k)}" href="${he
 <meta property="og:title" content="${quote(title)}">
 <meta property="og:description" content="${about}">
 <meta property="og:url" content="${here(lang)}">
+<meta property="og:image" content="${site}/assets/share-${lang}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${quote(crowdAlt[lang])}">
+<meta name="twitter:card" content="summary_large_image">
 ${page === 'home' && lang === 'en' ? oldLinks() + '\n' : ''}`
   return frame(page === 'home' ? home() :
     masthead() + (article ? `<main>${articlePage()}</main>` : `<main class="inner">${band()}<div class="stack">${views[page]()}</div></main>`) + colophon(),
