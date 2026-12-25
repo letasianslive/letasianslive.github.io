@@ -140,7 +140,7 @@ const band = () => `<div class="band${session ? ' question' : ''}"><h1 class="ti
 
 const masthead = () => `<header class="bar">${link('home', wordmark(), 'home')}
   <nav aria-label="${ui[lang].nav}">${navLinks()}</nav>${languageLinks()}</header>`
-const typefaces = '<a href="https://typotheque.genderfluid.space/" target="_blank" rel="noopener noreferrer">BBB Baskervvol</a> (Bye Bye Binary, ANRT, Khải Nguyễn), Karrik, Sofia Sans, Noto'
+const typefaces = '<a href="https://typotheque.genderfluid.space/" target="_blank" rel="noopener noreferrer">BBB Baskervvol</a> (Bye Bye Binary, ANRT, Khải Nguyễn), Archivo, Sofia Sans, Noto'
 const colophon = () => `<footer><p>${link('home', 'Let Asians Live · Berlin')}</p><p>${mail()}</p>
   <p class="type">${ui[lang].type}: ${typefaces}</p></footer>`
 

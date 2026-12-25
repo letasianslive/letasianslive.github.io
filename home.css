@@ -32,7 +32,7 @@
 /* On a wide window the whole front fits the first screen. In a low window the name is set a little
    lower, and the foot of the crowd runs off the page. */
 @media(min-width:1261px){
-  .front{height:clamp(47vw,100svh,66vw);grid-template-rows:auto auto auto 1fr;font-size:clamp(15px,1.2vw,23px);line-height:1.38;--top:1.1vw}
+  .front{height:clamp(47vw,100svh,82vw);grid-template-rows:auto auto auto 1fr;font-size:clamp(15px,1.2vw,23px);line-height:1.38;--top:1.1vw}
   /* One size of reading text on the whole page; a little smaller in German, whose words are longer. */
   .back{font-size:clamp(15px,1.2vw,23px)}
   :is(.front,.back):lang(de){font-size:clamp(14px,1.12vw,22px)}
@@ -47,8 +47,7 @@
   .crowd{position:absolute;grid-row:3/5;left:0;top:max(var(--top),100% - 35.03vw)}
 }
 .go{margin-top:.45em}
-.go a{color:var(--redtext);font-weight:500}
-.go a:lang(zh){font-weight:600}
+.go a{color:var(--redtext);font-weight:600}
 /* Four links in one sentence: the lines stay, but quieter than the words. */
 .who a{text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .who a:hover{text-decoration-color:currentColor}
@@ -60,7 +59,7 @@
 .weeks li a{display:grid;grid-template-columns:3.7em 1fr;align-items:baseline}
 .weeks:lang(zh) li a{grid-template-columns:5.2em 1fr}
 .weeks time{font:800 1.42em/1 var(--tall);color:var(--redtext);width:max-content}
-.weeks:lang(zh) time{font:600 1.15em/1.2 var(--serif);font-variant-numeric:lining-nums}
+.weeks:lang(zh) time{font:600 1.15em/1.2 var(--text);font-variant-numeric:lining-nums}
 .weeks:lang(de) li a{grid-template-columns:4.4em 1fr}
 .weeks .go{margin-top:1.3em}
 .reads{margin-top:3.4em}

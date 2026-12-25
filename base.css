@@ -3,21 +3,25 @@
 @font-face{font-family:Baskervvol;src:url(assets/fonts/baskervvol/BBBBaskervvol-Italic.woff2);font-style:italic;font-display:swap}
 @font-face{font-family:Baskervvol;src:url(assets/fonts/baskervvol/BBBBaskervvol-Medium.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:Baskervvol;src:url(assets/fonts/baskervvol/BBBBaskervvol-Bold.woff2);font-weight:700;font-display:swap}
-@font-face{font-family:Karrik;src:url(assets/fonts/karrik/Karrik-Regular.woff2);font-display:swap}
+/* Archivo has tall small letters: running text is set smaller on the same lines, menus nearly full size. */
+@font-face{font-family:ArchivoText;src:url(assets/fonts/archivo/Archivo.woff2);font-weight:400 700;size-adjust:95%;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo/Archivo.woff2);font-weight:400 700;size-adjust:98%;font-display:swap}
+@font-face{font-family:SansSCText;src:url(assets/fonts/chinese/NotoSansSC.woff2);font-weight:100 900;size-adjust:97%;font-display:swap;unicode-range:U+2014-2026,U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
 @font-face{font-family:Sofia;src:url(assets/fonts/sofia/SofiaSansExtraCondensed.woff2);font-weight:1 1000;font-display:swap}
 @font-face{font-family:SerifSC;src:url(assets/fonts/chinese/NotoSerifSC.woff2);font-weight:200 900;font-display:swap;unicode-range:U+2014-2026,U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
 @font-face{font-family:SansSC;src:url(assets/fonts/chinese/NotoSansSC.woff2);font-weight:100 900;font-display:swap;unicode-range:U+2014-2026,U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
 @font-face{font-family:Lubrifont;src:url(assets/fonts/chinese/Lubrifont.woff2);font-display:swap;unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
 :root{
   --serif:Baskervvol,SerifSC,Baskerville,serif;
-  --sans:Karrik,SansSC,Arial,sans-serif;
+  --sans:Archivo,SansSC,Arial,sans-serif;
+  --text:ArchivoText,SansSCText,Arial,sans-serif;
   --tall:Sofia,Lubrifont,'Arial Narrow',sans-serif;
   --paper:#f9f8f4;--ground:#a9c8bf;--ink:#360a1a;--red:#ca230c;--redtext:#ca230c;
   --edge:clamp(18px,2.8vw,56px);
 }
 /* Small red text on the green ground needs a deeper red to stay legible. */
 body:not([data-page=memorial]) :is(.front,.band,.bar){--redtext:#9c1607}
-:root:lang(zh){--serif:SerifSC,Baskervvol,serif;--sans:SansSC,Karrik,sans-serif}
+:root:lang(zh){--serif:SerifSC,Baskervvol,serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:clamp(17px,1.32vw,23px)/1.42 var(--serif);font-variant-numeric:lining-nums;overflow-wrap:break-word}
@@ -100,7 +104,7 @@ main{padding:0 var(--edge) 4em}
 .stack>.programme,.part .programme{display:grid;gap:.55em}
 .stack>.programme{font-size:clamp(20px,1.75vw,34px);line-height:1.2;gap:.55em}
 .stack>.programme a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:3vw;align-items:baseline}
-.part .programme a{display:grid;grid-template-columns:4.6em 1fr}
+.part .programme a{display:grid;grid-template-columns:4.6em 1fr;align-items:baseline}
 .stack>.programme time,.part .programme time{font:800 1em/1 var(--tall);color:var(--redtext)}
 .part .programme time{font-size:1.25em}
 :is(.stack>.programme,.part .programme) time:lang(zh){font:500 1em/1.2 var(--serif);font-variant-numeric:lining-nums}
@@ -260,3 +264,11 @@ footer p:nth-child(2){margin-right:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.bar nav,.langs,.filters,.life .mark,.tools{display:none}}
+/* Text to look things up in is sans; the motto, the large titles and the memorial are serif. */
+body,.contacts h3,.prose h3,footer .type,.claims :is(h3,summary):lang(zh),.demands-full h2:lang(zh),.programme time:lang(zh){font-family:var(--text)}
+.menu,.bar{font-weight:500}
+:is(p,li) i{font-style:normal;font-weight:600}
+.live dt,.reading h1 i,.unlisted{font-family:var(--serif)}
+/* The memorial keeps the serif: names and lives are read slowly. */
+body[data-page=memorial]{--text:var(--serif)}
+body[data-page=memorial] :is(p,li) i{font-style:italic;font-weight:inherit}
